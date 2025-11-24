@@ -34,19 +34,19 @@ jobs:
         run: |
           mvn clean install -DskipTests
           docker build -t yesserrahal/account-service:latest .
-          docker push yesserrahal/account-service:latest .
+          docker push yesserrahal/account-service:latest
       - name: Build & Push client-service
         working-directory: ds-client-service
         run: |
           mvn clean install -DskipTests
           docker build -t yesserrahal/client-service:latest .
-          docker push yesserrahal/client-service:latest .
+          docker push yesserrahal/client-service:latest
       - name: Build & Push api-gateway
         working-directory: ds-api-gateway
         run: |
           mvn clean install -DskipTests
           docker build -t yesserrahal/api-gateway:latest .
-          docker push yesserrahal/api-gateway:latest .
+          docker push yesserrahal/api-gateway:latest
   deploy:
     name: Deploy All Services
     runs-on: ubuntu-latest
