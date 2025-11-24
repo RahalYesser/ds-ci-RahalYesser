@@ -1,0 +1,56 @@
+name: Build, Push and Deploy DS to DockerHubs
+on:
+  pull_request:
+    branches :
+      - main
+  workflow_dispatch:
+
+env:
+ DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+ DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+ REPO_API: api-gateway
+ REPO_CLIENT: client-service
+ REPO_ACCOUNT: account-service
+ 
+jobs:
+  build:
+    name: Build and Push Images to DockerHub
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: DockerHub login
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21 
+      - name: Build 
+        run: mvn clean package -DskipTests
+      - name: Build & Push account-service
+        working-directory: ds-account-service
+        run: |
+          docker build -t yesserrahal/account-service:latest .
+          docker push -t yesserrahal/account-service:latest .
+      - name: Build & Push client-service
+        working-directory: ds-client-service
+        run: |
+          docker build -t yesserrahal/client-service:latest .
+          docker push -t yesserrahal/client-service:latest .
+      - name: Build & Push api-gateway
+        working-directory: ds-api-gateway
+        run: |
+          docker build -t yesserrahal/api-gateway:latest .
+          docker push -t yesserrahal/api-gateway:latest .
+  deploy:
+    name: Deploy All Services
+    runs-on: ubuntu-latest
+    # définir la dépendance avec le job build
+    steps:
+      - name: Simulate deployment
+        run: |
+          echo "Simulating deployment of all services"
