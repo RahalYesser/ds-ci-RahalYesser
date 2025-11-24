@@ -28,28 +28,29 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21 
-      - name: Build 
-        run: mvn clean package -DskipTests
+          java-version: 17
       - name: Build & Push account-service
         working-directory: ds-account-service
         run: |
+          mvn clean install -DskipTests
           docker build -t yesserrahal/account-service:latest .
-          docker push -t yesserrahal/account-service:latest .
+          docker push yesserrahal/account-service:latest
       - name: Build & Push client-service
         working-directory: ds-client-service
         run: |
+          mvn clean install -DskipTests
           docker build -t yesserrahal/client-service:latest .
-          docker push -t yesserrahal/client-service:latest .
+          docker push yesserrahal/client-service:latest
       - name: Build & Push api-gateway
         working-directory: ds-api-gateway
         run: |
+          mvn clean install -DskipTests
           docker build -t yesserrahal/api-gateway:latest .
-          docker push -t yesserrahal/api-gateway:latest .
+          docker push yesserrahal/api-gateway:latest
   deploy:
     name: Deploy All Services
     runs-on: ubuntu-latest
-    # définir la dépendance avec le job build
+    needs: build
     steps:
       - name: Simulate deployment
         run: |
