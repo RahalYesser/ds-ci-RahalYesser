@@ -28,9 +28,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21 
-      - name: Build 
-        run: mvn clean package -DskipTests
+          java-version: 21
       - name: Build & Push account-service
         working-directory: ds-account-service
         run: |
